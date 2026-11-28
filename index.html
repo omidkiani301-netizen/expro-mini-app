@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#09070f">
+<title>EXPRO | Premium Network</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#09070f;--panel:#151020;--panel2:#1c142b;--purple:#9b5cff;--purple2:#7135c9;--text:#f7f2ff;--muted:#a99db9;--line:rgba(196,158,255,.13);--green:#62e6b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(123,54,205,.27),transparent 42%),radial-gradient(ellipse at 0% 55%,rgba(72,34,120,.15),transparent 35%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;padding-bottom:92px}
+button{font:inherit;cursor:pointer}.app{max-width:480px;margin:auto;padding:20px 17px 25px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:3px 0 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#bd8aff,#6727bd);display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 7px 25px #8e4be64d;letter-spacing:-1px}.brandname{font-size:18px;font-weight:900;letter-spacing:2px}.brandname small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:500;margin-top:-3px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:#ffffff08;color:white;border-radius:13px}
+.hello{color:var(--muted);font-size:12px}.hello b{color:var(--text);font-size:19px;display:block;margin-top:3px}
+.hero{position:relative;overflow:hidden;border:1px solid #b17aff35;border-radius:25px;padding:22px 20px;background:linear-gradient(125deg,#281641 0%,#171022 54%,#100c18 100%);box-shadow:0 18px 50px #0005;margin-bottom:20px}.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#a45dff22;filter:blur(3px);left:-70px;top:-80px}.hero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #c49aff20;border-radius:50%;left:-15px;top:-20px;box-shadow:0 0 0 18px #c49aff08,0 0 0 38px #c49aff06}.hero>*{position:relative;z-index:1}.eyebrow{font-size:10px;color:#caa9ff;letter-spacing:2px;font-weight:700}.hero h1{font-size:25px;line-height:1.55;margin:8px 0 5px;font-weight:900}.hero p{font-size:11px;color:#c4b7d3;margin:0 0 18px}.primary{border:0;border-radius:13px;padding:11px 17px;background:linear-gradient(100deg,#b77cff,#7937d1);color:white;font-weight:800;font-size:12px;box-shadow:0 7px 22px #9b5cff40}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h2{font-size:15px;margin:0;font-weight:800}.sectionhead span{font-size:10px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.tile,.plan,.profilecard{background:linear-gradient(145deg,#1b1428,#120e1b);border:1px solid var(--line);border-radius:18px;padding:14px}.stat label{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:17px;margin-top:5px}.stat em{font-style:normal;color:var(--green);font-size:9px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{border:1px solid var(--line);background:#171120;border-radius:16px;padding:13px 3px;color:white;font-size:10px}.quick i{display:block;font-style:normal;font-size:20px;margin-bottom:5px}
+.plans{display:grid;gap:10px}.plan{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px}.plan .gb{font-size:18px;font-weight:900}.plan small{display:block;color:var(--muted);font-size:10px}.price{font-weight:900;font-size:14px;color:#d5b5ff}.buy{border:1px solid #a96cff66;background:#8e4ce51b;color:#d8baff;border-radius:11px;padding:8px 12px;font-size:10px;font-weight:800}
+.page{display:none}.page.active{display:block}.notice{border:1px solid #8f5be533;background:#8c4de512;border-radius:15px;padding:12px;font-size:10px;color:#d4c3e9;line-height:2;margin-top:14px}
+.profilecard{text-align:center;padding:24px}.avatar{width:62px;height:62px;border-radius:21px;margin:0 auto 10px;background:linear-gradient(145deg,#b67aff,#54229a);display:grid;place-items:center;font-size:25px;font-weight:900}.muted{color:var(--muted);font-size:11px}.row{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line);font-size:11px}.row:last-child{border:0}
+.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#100c18ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;border:0;color:#897d99;font-size:9px;padding:5px 0;border-radius:12px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:#d6b8ff;background:#9b5cff19}
+.toast{position:fixed;z-index:30;bottom:90px;left:50%;transform:translateX(-50%);background:#2a1d3a;border:1px solid #a96cff55;padding:10px 16px;border-radius:12px;font-size:11px;display:none;white-space:nowrap;box-shadow:0 8px 30px #0008}
+@media(min-width:500px){body{padding-top:15px}.app{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">EX</div><div class="brandname">EXPRO<small>PREMIUM NETWORK</small></div></div>
+ <button class="iconbtn" onclick="toast('اعلان جدیدی ندارید')">♧</button>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="hello">خوش اومدی، <b id="welcome">کاربر EXPRO</b></div>
+ <div class="hero">
+  <div class="eyebrow">EXPRO • PREMIUM EXPERIENCE</div>
+  <h1>اتصال پایدار،<br>تجربه‌ای متفاوت.</h1>
+  <p>مدیریت سرویس‌ها و خرید پلن، ساده و سریع.</p>
+  <button class="primary" onclick="showPage('store')">مشاهده پلن‌ها ←</button>
+ </div>
+ <div class="sectionhead"><h2>نمای کلی حساب</h2><span>ACCOUNT OVERVIEW</span></div>
+ <div class="stats">
+  <div class="stat"><label>سرویس‌های فعال</label><strong>۰</strong><em>● آماده شروع</em></div>
+  <div class="stat"><label>اعتبار کیف پول</label><strong>۰ تومان</strong><em>مدیریت موجودی</em></div>
+ </div>
+ <div class="sectionhead"><h2>دسترسی سریع</h2><span>QUICK ACCESS</span></div>
+ <div class="quick">
+  <button onclick="showPage('store')"><i>◈</i>خرید سرویس</button>
+  <button onclick="showPage('orders')"><i>▤</i>سفارش‌ها</button>
+  <button onclick="showPage('wallet')"><i>◉</i>کیف پول</button>
+  <button onclick="showPage('support')"><i>✧</i>پشتیبانی</button>
+ </div>
+ <div class="sectionhead"><h2>پلن‌های پیشنهادی</h2><span>POPULAR PLANS</span></div>
+ <div class="plans" id="homePlans"></div>
+ <div class="notice">✦ تمام سفارش‌ها پس از اتصال درگاه پرداخت و سیستم تحویل، به‌صورت خودکار در حساب شما ثبت می‌شوند.</div>
+</section>
+
+<section class="page" id="store">
+ <div class="sectionhead"><h2>فروشگاه EXPRO</h2><span>CHOOSE YOUR PLAN</span></div>
+ <p class="muted">پلن موردنظرت رو انتخاب کن.</p>
+ <div class="plans" id="allPlans"></div>
+ <div class="notice">قیمت‌ها نمونه اولیه هستند و قبل از انتشار نهایی باید با تعرفه قطعی کسب‌وکارت هماهنگ شوند.</div>
+</section>
+
+<section class="page" id="orders">
+ <div class="sectionhead"><h2>سفارش‌های من</h2><span>MY ORDERS</span></div>
+ <div class="tile" style="text-align:center;padding:35px 15px"><div style="font-size:30px">▤</div><b style="display:block;margin:10px">هنوز سفارشی ثبت نشده</b><span class="muted">بعد از خرید، وضعیت سرویس‌ها اینجا نمایش داده می‌شود.</span><br><button class="primary" style="margin-top:17px" onclick="showPage('store')">رفتن به فروشگاه</button></div>
+ </section>
+
+<section class="page" id="wallet">
+ <div class="sectionhead"><h2>کیف پول</h2><span>MY WALLET</span></div>
+ <div class="hero"><div class="eyebrow">EXPRO WALLET</div><p style="margin-top:10px">موجودی قابل استفاده</p><h1 style="margin:0">۰ تومان</h1><p style="margin-top:7px">شارژ کیف پول پس از راه‌اندازی درگاه پرداخت فعال می‌شود.</p><button class="primary" onclick="toast('درگاه پرداخت هنوز متصل نشده است')">افزایش موجودی</button></div>
+ <div class="tile"><b>تراکنش‌های اخیر</b><p class="muted">هنوز تراکنشی وجود ندارد.</p></div>
+</section>
+
+<section class="page" id="support">
+ <div class="sectionhead"><h2>مرکز پشتیبانی</h2><span>WE ARE HERE</span></div>
+ <div class="tile"><div style="font-size:25px">✧</div><b>پشتیبانی EXPRO</b><p class="muted">برای پیگیری سفارش یا دریافت راهنمایی با تیم پشتیبانی در ارتباط باش.</p><button class="primary" onclick="openSupport()">ارتباط با پشتیبانی</button></div>
+ <div class="notice">پاسخ‌گویی و ثبت تیکت پس از اتصال بات به پنل مدیریت فعال خواهد شد.</div>
+</section>
+
+<section class="page" id="profile">
+ <div class="sectionhead"><h2>پروفایل من</h2><span>PERSONAL AREA</span></div>
+ <div class="profilecard"><div class="avatar" id="avatar">E</div><b id="profileName">کاربر EXPRO</b><p class="muted" id="profileId">Telegram ID: در انتظار اتصال</p></div>
+ <div class="tile" style="margin-top:12px"><div class="row"><span>نام کاربری</span><b id="username">@username</b></div><div class="row"><span>شناسه تلگرام</span><b id="userId">—</b></div><div class="row"><span>عضویت</span><b>کاربر EXPRO</b></div></div>
+</section>
+</main>
+</div>
+<nav class="bottom"><div class="nav">
+ <button class="active" data-page="home" onclick="showPage('home',this)"><span>⌂</span>خانه</button>
+ <button data-page="store" onclick="showPage('store',this)"><span>◈</span>فروشگاه</button>
+ <button data-page="orders" onclick="showPage('orders',this)"><span>▤</span>سفارش‌ها</button>
+ <button data-page="wallet" onclick="showPage('wallet',this)"><span>◉</span>کیف پول</button>
+ <button data-page="profile" onclick="showPage('profile',this)"><span>♙</span>حساب</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const plans=[
+ {gb:'5 GB',days:'30 روز',price:'40,000',tag:'شروع اقتصادی'},
+ {gb:'10 GB',days:'30 روز',price:'80,000',tag:'محبوب'},
+ {gb:'20 GB',days:'30 روز',price:'160,000',tag:'پیشنهادی'},
+ {gb:'30 GB',days:'60 روز',price:'240,000',tag:'حجم بیشتر'},
+ {gb:'50 GB',days:'نامحدود',price:'400,000',tag:'حرفه‌ای'}
+];
+function planCard(p){return `<div class="plan"><div><div class="gb">${p.gb}</div><small>${p.days} • ${p.tag}</small></div><div style="text-align:left"><div class="price">${p.price} <small style="display:inline">تومان</small></div><button class="buy" onclick="buy('${p.gb}')">انتخاب پلن</button></div></div>`}
+document.getElementById('homePlans').innerHTML=plans.slice(0,3).map(planCard).join('');
+document.getElementById('allPlans').innerHTML=plans.map(planCard).join('');
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2400)}
+function buy(gb){toast('پلن '+gb+' انتخاب شد؛ اتصال پرداخت هنوز انجام نشده است.')}
+function openSupport(){if(window.Telegram?.WebApp?.openTelegramLink){Telegram.WebApp.openTelegramLink('https://t.me/expro_tag')}else{window.open('https://t.me/expro_tag','_blank')}}
+try{const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){let name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'کاربر EXPRO';document.getElementById('welcome').textContent=name;document.getElementById('profileName').textContent=name;document.getElementById('avatar').textContent=(u.first_name||'E').charAt(0);document.getElementById('profileId').textContent='Telegram ID: '+u.id;document.getElementById('userId').textContent=u.id;document.getElementById('username').textContent=u.username?'@'+u.username:'ثبت نشده'}}}catch(e){}
+</script>
+</body></html>
